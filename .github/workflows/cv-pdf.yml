@@ -1,0 +1,60 @@
+# Tự tạo lại assets/CV-Nguyen-Thai-Minh.pdf mỗi khi trang CV được sửa.
+name: Tạo CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - assets/*.jpg
+      - .github/workflows/cv-pdf.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    # Windows có sẵn Chrome và font Segoe UI, nên PDF giống trang web.
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    env:
+      PDF: assets/CV-Nguyen-Thai-Minh.pdf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Tạo PDF
+        run: |
+          rm -f "$PDF"
+          timeout 90 "/c/Program Files/Google/Chrome/Application/chrome.exe" --headless --disable-gpu \
+            --user-data-dir="$(cygpath -m "$RUNNER_TEMP")/chrome" --no-pdf-header-footer \
+            --print-to-pdf="$(pwd -W)/$PDF" "file:///$(pwd -W)/index.html"
+          test -s "$PDF"
+          pages=$(grep -ac "/Type /Page$" "$PDF")
+          echo "Số trang: $pages"
+          if [ "$pages" -gt 1 ]; then echo "::warning::CV dài $pages trang"; fi
+
+      - name: Lưu PDF và cập nhật trang
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$PDF"
+          git diff --cached --quiet && exit 0
+          git commit -m "Tự động cập nhật CV PDF"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # Commit của Actions không tự kích hoạt GitHub Pages, nên phải gọi build.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
