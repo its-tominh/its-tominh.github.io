@@ -1,85 +1,97 @@
 <!DOCTYPE html>
-<!-- saved from url=(0107)file:///C:/Users/nguye/OneDrive/Desktop/DUNG_LAI_LAP_TRINH/WEB_AND_SQL/Basic%20CSS/hyperlink/hyperlink.html -->
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-	
-	<meta name="description" content="My Resume">
-	<meta name="author" content="Thai Minh">
-	<meta name="country" content="Vietnam">
-    <link rel="stylesheet" href="10.css">
-	<title> trai dat nay la cua bo may Resume </title>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Thái Minh – Lập trình viên web</title>
+<meta name="description" content="CV của Nguyễn Thái Minh, lập trình viên web: MedFai, LaziFai, EzTouch.">
+<meta property="og:title" content="Nguyễn Thái Minh – Lập trình viên web">
+<meta property="og:description" content="Các sản phẩm web tích hợp AI: MedFai, LaziFai.">
+<meta property="og:image" content="https://its-tominh.github.io/assets/nguyen-thai-minh.jpg">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-	<h1 id="menu_text"> My Resume </h1>
-	<nav>
-		<a href="#contact" >Contact</a>
-		<a href="#education">Education</a>
-		<a href="#scores">Scores</a>
-		<a href="#social_media">Social media</a>
-	</nav>
-	<div id="flex_container">
-		<div id="left_side">
-			<img src="assets/my_resume.jpg" alt="My personal picture" width="100" height="100">
-			<h2 id="contact"> About me </h2>
-			<p> <em>I am learning to become an IT business consultant and data analyst</em> </p> 
-			<ul>
-				<li> <b> Full name:</b> Nguyen Thai Minh </li>
-				<li> <b> Country: </b> Viet Nam </li>
-			</ul>
+<header class="nav">
+  <nav aria-label="Mục chính">
+    <a href="#gioi-thieu">Giới thiệu</a>
+    <a href="#du-an">Dự án</a>
+    <a href="#ky-nang">Kỹ năng</a>
+    <a href="#ngoai-ngu">Ngoại ngữ</a>
+  </nav>
+</header>
 
+<main>
+  <section id="gioi-thieu" class="intro">
+    <img src="assets/nguyen-thai-minh.jpg" alt="Ảnh chân dung Nguyễn Thái Minh" width="945" height="1417">
+    <div>
+      <h1>Nguyễn Thái Minh</h1>
+      <p class="role">Lập trình viên web · VIPER Studio</p>
+      <p class="links">
+        <a href="mailto:nguyenthaiminh24052008@gmail.com">nguyenthaiminh24052008@gmail.com</a>
+        <a href="https://github.com/its-tominh">github.com/its-tominh</a>
+      </p>
+      <p>Đã đưa hai sản phẩm web tích hợp AI lên môi trường thật: LaziFai và MedFai. Quen làm việc với JavaScript, Node.js, PostgreSQL và quy trình phát triển có AI hỗ trợ.</p>
+      <button type="button" onclick="window.print()">Lưu CV dạng PDF</button>
+    </div>
+  </section>
 
-			<h2 id="education"> Education </h2>	
-			<ol>
-				<li> Bac Kan gifted high school </li>
-				<li> Hanoi University of Science and Technology </li>
-			</ol>
-		</div>
-		<div id = "right_side">
-			<h2 id="scores"> Scores </h2>
-			<table>
-				<tr>
-					<th rowspan="2"></th> <!-- or it can be <th/> -->
-					<th colspan="2"> Math </th>
-					<th rowspan="2"> Physics </th>
-					<th rowspan="2"> IT </th>
-				</tr>
-				<tr>
-					<th>Math 1</th>
-					<th>Math 2</th>
+  <section id="du-an">
+    <h2>Dự án</h2>
 
-				</tr>
-				<tr>
-					<th> 2019 </th>
-					<td> 8 </td>
-					<td> 0 </td>
-					<td> 9 </td>
-					<td> 10 </td>
-				</tr>
-				<tr>
-					<th> 2020 </th>
-					<td> 10 </td>
-					<td> 0 </td>
-					<td> 2 </td>
-					<td> 9 </td>
-				</tr>
-				<tr>
-					<th> 2021 </th>
-					<td> 8 </td>
-					<td> 0 </td>
-					<td> 8 </td>
-					<td> 8 </td>
-				</tr>
-			</table>
+    <article>
+      <h3>MedFai</h3>
+      <p class="meta">Trưởng nhóm, lập trình viên · Nhóm 3 người · 12/2026</p>
+      <p>Nền tảng ôn tập cho sinh viên y: 74 bài học theo 15 khoa, mô hình cơ thể 3D, quiz và trợ lý AI trả lời kèm tên sách, số trang.</p>
+      <ul>
+        <li>Phát triển trình xem giải phẫu 3D và trò chơi đoán bộ phận (190 câu) bằng Three.js.</li>
+        <li>Cải thiện độ chính xác của RAG trên kho sách y khoa.</li>
+        <li>Điều phối AI coding agent (Claude Code); dự án có 344 test backend, test trình duyệt Playwright và CI.</li>
+      </ul>
+      <p class="tech">JavaScript, Three.js, Node.js, Express, PostgreSQL, Pinecone</p>
+      <p class="links"><a href="https://med-fai.vercel.app">Xem demo</a> <a href="https://github.com/its-tominh/MedFai">Mã nguồn</a></p>
+    </article>
 
-			<h2 id="social_media"> Social media </h2>
-			<p> My facebook: <a href="https://www.facebook.com/nguyen.minh.47382"> Link fb cua bo may </a> </p>
-			<p> My instagram: <a href="https://www.instagram.com/nguy.enthaiminh/"> Link ig cua bo may </a> </p>
-		</div>
-	</div>
+    <article>
+      <h3>LaziFai</h3>
+      <p class="meta">Trưởng nhóm (project manager), lập trình viên · Nhóm 3 người · 10–11/2026 · Cuộc thi Vibe Coding 2026</p>
+      <p>Web app giúp chủ shop tạo quiz cho fanpage, thu thông tin khách hàng và xuất CSV.</p>
+      <ul>
+        <li>Tích hợp AI soạn 3–10 câu hỏi tiếng Việt từ chủ đề và tài liệu PDF/DOCX.</li>
+        <li>Thêm thống kê lượt chơi, hiệu ứng trong game và vá lỗ hổng IDOR ở chức năng xuất CSV.</li>
+      </ul>
+      <p class="tech">JavaScript, Node.js, Express, PostgreSQL, Pinecone, Gemini, Claude</p>
+      <p class="links"><a href="https://lazifai.vercel.app">Xem demo</a></p>
+    </article>
 
+    <article>
+      <h3>EzTouch</h3>
+      <p class="meta">Dự án nhóm · 2026 · Cuộc thi Samsung Solve for Tomorrow 2026</p>
+      <p>Ứng dụng giúp người khuyết tật vận động hoặc mắc Parkinson điều khiển chuột và gõ bàn phím ảo bằng cử động đầu và miệng.</p>
+      <p class="tech">Python, OpenCV, MediaPipe, PyAutoGUI, PySide6</p>
+      <p class="links"><a href="https://github.com/longissosigma/EzTouch">Mã nguồn</a></p>
+    </article>
+  </section>
 
-	<footer>
-		<p> Created by Nguyen Thai Minh - <a href="mailto:janly24052008@gmail.com"> Email me </a> </p>
-	</footer>
+  <section id="ky-nang">
+    <h2>Kỹ năng</h2>
+    <dl>
+      <dt>Ngôn ngữ</dt><dd>JavaScript, Python</dd>
+      <dt>Frontend</dt><dd>HTML, CSS, Three.js, PySide6</dd>
+      <dt>Backend</dt><dd>Node.js, Express, REST API, PHP</dd>
+      <dt>Cơ sở dữ liệu</dt><dd>PostgreSQL, MySQL, Pinecone</dd>
+      <dt>Tích hợp AI</dt><dd>Gemini API, Claude, RAG, embedding</dd>
+      <dt>Kiểm thử, triển khai</dt><dd>node:test, Playwright, GitHub Actions, Vercel</dd>
+      <dt>Công cụ</dt><dd>Git/GitHub, Claude Code, VS Code, Sublime Text</dd>
+    </dl>
+  </section>
+
+  <section id="ngoai-ngu">
+    <h2>Ngoại ngữ</h2>
+    <dl>
+      <dt>Tiếng Anh</dt><dd>IELTS 7.5, SAT 1550</dd>
+      <dt>Tiếng Nhật</dt><dd>N5</dd>
+    </dl>
+  </section>
+</main>
 </body>
 </html>
